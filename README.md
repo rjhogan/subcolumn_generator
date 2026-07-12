@@ -42,10 +42,10 @@ produces files named `era5slice_optimalX.nc` and
 were generated: between 2 and 7 for the Optimal Columns scheme, and
 100 and 100 for the Stochastic Columns scheme.
 
-You can easily run the code yourself with for example
+You can easily run the code yourself with, for example
 
     src/generate_subcolumns optimal 3 era5slice.nc era5slice_optimal3.nc
-    src/generate_subcolumns stochastic 100 era5slice.nc era5slice_optimal100.nc
+    src/generate_subcolumns stochastic 100 era5slice.nc era5slice_stochastic100.nc
 
 The output netCDF files contain
 
