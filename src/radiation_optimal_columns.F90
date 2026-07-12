@@ -253,9 +253,11 @@ contains
       end if
 
       ! Gauss-Jacobi Quadrature then yields the weights and nodes to
-      ! optimally integrate over the cloudy part of the gridbox
+      ! optimally integrate over the cloudy part of the gridbox; we
+      ! assume that the logarithm of total-column optical depth is
+      ! distributed as a Beta distribution with a skewness of -0.4.
       call calc_gauss_logbeta_skewness_r32(ng, nsub, cloudy_fsd_od_local, &
-           &                               -0.5_jprb, weight, node)
+           &                               -0.4_jprb, weight, node)
 
       ! Scale the results into the output "weight" and "od_out"
       ! variables

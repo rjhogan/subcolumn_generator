@@ -1,4 +1,4 @@
-# Subcolumn Generator
+# Cloudy subcolumn generator for solar radiance models
 
 This document last updated 12 July 2026
 
@@ -25,13 +25,13 @@ ecRad](https://confluence.ecmwf.int/display/ECRAD).
 You need a Linux/Unix environment with a Fortran compiler and the
 netCDF library installed. If you have `gfortran` then type
 
-       make
+    make
 
 to create the executable `src/generate_subcolumns`. If you have a
 different compiler then edit the top-level `Makefile` accordingly. To
 then test the build, type
 
-       make test
+    make test
 
 This uses an [ecRad test
 scene](https://confluence.ecmwf.int/spaces/ECRAD/pages/177477667/ecRad+practical)
@@ -44,16 +44,31 @@ were generated: between 2 and 7 for the Optimal Columns scheme, and
 
 You can easily run the code yourself with for example
 
-        src/generate_subcolumns optimal 3 era5slice.nc era5slice_optimal3.nc
-        src/generate_subcolumns stochastic 100 era5slice.nc era5slice_optimal100.nc
+    src/generate_subcolumns optimal 3 era5slice.nc era5slice_optimal3.nc
+    src/generate_subcolumns stochastic 100 era5slice.nc era5slice_optimal100.nc
+
+The output netCDF files contain
+
+ - `cloud_cover`: Cloud cover computed using the rules of exponential-random overlap
+ - `in_cloud_mean_layer_optical_depth`: Computed from the input cloud water content and effective radius assuming geometric optics
+ - `subcolumn_fraction`: Area fraction of each subcolumn, summing to the cloud cover
+ - `subcolumn_layer_optical_depth`: The optical depth of each layer of each subcolumn.
+
+Within the `src` directory, the top-level program is in the
+`generate_subcolumns.F90` file. The Optimal Columns algorithm is
+in `radiation_optimal_columns.F90`; it assumes the logarithm of
+total-column optical depth in the cloudy part of the gridbox to be
+distributed as a Beta distribution with a skewness of -0.4, which is
+approximated using Gaussian quadrature using nodes and weights in
+`radiation_gauss_logbeta_skewness_r32.F90`.
 
 ## LICENCE
 
-(C) Copyright 2026- ECMWF.
+Copyright (C) 2026- ECMWF.
 
 This software is licensed under the terms of the Apache Licence
 Version 2.0 which can be obtained at
-[http://www.apache.org/licenses/LICENSE-2.0], and in the file `LICENSE`
+http://www.apache.org/licenses/LICENSE-2.0, and in the file `LICENSE`
 in this package.
 
 In applying this licence, ECMWF does not waive the privileges and immunities
